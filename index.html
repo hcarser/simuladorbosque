@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de Bosque 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor para la escena 3D -->
+    <div id="container"></div>
+
+    <!-- Panel de Información de Controles -->
+    <div id="controls-info" class="ui-panel">
+        <h2 id="controls-title" class="text-green"></h2>
+        <ul>
+            <li id="move-controls"></li>
+            <li id="sprint-controls" class="text-cyan"></li>
+            <li id="look-controls"></li>
+            <li id="interact-controls" class="text-yellow"></li>
+        </ul>
+    </div>
+
+    <!-- Panel de Información de la Misión -->
+    <div id="mission-info" class="ui-panel">
+        <h2 id="mission-title" class="text-yellow"></h2>
+        <ul id="mission-list"></ul>
+    </div>
+
+    <!-- Modal de Misión Completada -->
+    <div id="mission-complete" class="modal-container hidden">
+        <div class="modal-content">
+            <h2 id="mission-complete-title" class="text-yellow"></h2>
+            <p id="completion-message"></p>
+            <button id="new-mission-button"></button>
+        </div>
+    </div>
+
+    <!-- Notificación de Animal Cercano -->
+    <div id="nearby-animal-info" class="hidden">
+        <div id="nearby-animal-name" class="font-bold"></div>
+        <div id="press-e-message"></div>
+    </div>
+
+    <!-- Modal de Tarjeta de Información del Animal -->
+    <div id="animal-card" class="modal-container hidden">
+        <div class="modal-content animal-card-content">
+            <div class="card-header">
+                <h2 id="animal-card-title"></h2>
+                <button id="close-card-button" class="close-button">&times;</button>
+            </div>
+            <div id="animal-details" class="card-body">
+                <p><strong></strong> <span id="common-name"></span></p>
+                <p><strong></strong> <em id="scientific-name"></em></p>
+                <p><strong></strong> <span id="family"></span></p>
+                <p><strong></strong> <span id="habitat"></span></p>
+                <p><strong></strong> <span id="diet"></span></p>
+                <p><strong></strong> <span id="conservation"></span></p>
+                <div class="fun-fact">
+                    <p><strong></strong> <span id="fun-fact"></span></p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button id="close-card-button-footer"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Importa la librería Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script src="script.js">  </script>
+</body>
+</html>

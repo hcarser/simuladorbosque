@@ -1,0 +1,221 @@
+/* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+
+        #container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            cursor: move; /* Indica que se puede arrastrar para mirar */
+        }
+
+        /* --- PANELES DE LA INTERFAZ --- */
+        .ui-panel {
+            position: absolute;
+            top: 1rem;
+            background-color: rgba(0, 0, 0, 0.65);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 20rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #controls-info {
+            left: 1rem;
+        }
+
+        #mission-info {
+            right: 1rem;
+        }
+
+        .ui-panel h2 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .ui-panel ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .ui-panel li {
+            margin-bottom: 0.35rem;
+        }
+        
+        .ui-panel li strong {
+            display: inline-block;
+            width: 80px; /* Alinea los dos puntos */
+        }
+
+        #mission-list {
+            max-height: 18rem;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* --- COLORES DE TEXTO --- */
+        .text-green { color: #68D391; }
+        .text-cyan { color: #4FD1C5; }
+        .text-yellow { color: #F6E05E; }
+        
+        .found {
+            text-decoration: line-through;
+            color: #48BB78;
+            opacity: 0.7;
+        }
+        
+        .hidden { display: none !important; }
+
+        /* --- MODALES (Misión Cumplida y Tarjeta de Animal) --- */
+        .modal-container {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            color: #2D3748;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: fade-in 0.3s ease-out;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        #mission-complete .modal-content h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        #mission-complete .modal-content p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        button {
+            background-color: #4299E1;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #3182CE;
+            transform: translateY(-2px);
+        }
+
+        /* --- NOTIFICACIÓN DE ANIMAL CERCANO --- */
+        #nearby-animal-info {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(26, 32, 44, 0.85);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-align: center;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #nearby-animal-info .font-bold { font-weight: bold; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.9; transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* --- TARJETA DE INFORMACIÓN DEL ANIMAL --- */
+        .animal-card-content {
+            background-color: #F7FAFC;
+            max-width: 28rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 0.75rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2F855A;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: #A0AEC0;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .close-button:hover { color: #2D3748; }
+
+        .card-body {
+            max-height: 20rem;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .card-body p { margin: 0.75rem 0; }
+        .card-body p strong { color: #2F855A; }
+
+        .fun-fact {
+            background-color: #E6FFFA;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            border-left: 4px solid #38B2AC;
+            margin-top: 1rem;
+        }
+        .fun-fact strong { color: #2C7A7B !important; }
+
+        .card-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .card-footer button { background-color: #38A169; }
+        .card-footer button:hover { background-color: #2F855A; }
